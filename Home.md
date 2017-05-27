@@ -1,0 +1,4 @@
+# Welcome to the eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce wiki!
+
+This project is part of the Eyantra Summer Internship Programme 2017. The main aim of this project to make a automated system for the Logging and Monitoring of Farm produce of greenhouses. The system consists of a smart weighing machine powered by Raspberry Pi which logs all the data about the produce such as weight, crop type, trough id, time, etc. The details are then sent to server which maintains all the data and can provide analytics about the data. The smart weighing machine was developed last year as part of eYSIP'16 and the main goal of this years project is to improve the weighing machine, setup a web interface for the data and if possible an e-commerce website to buy and sell the GH farm produce.
+
