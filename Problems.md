@@ -1,4 +1,6 @@
-## Problems we faced while carrying out Client-Server Communication.
+# Problems we faced while carrying out the Project.
+
+## Client-Server Communication
 
 The project requires the weighing machine to communicate with the server to log the details about the produce.
 
