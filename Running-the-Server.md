@@ -1,8 +1,9 @@
 # How to start the server
 
-**Installations:**
+### Installations:
+(For Debian based systems)
 ```
-$ sudo apt-get install python3 mysql-server libmysqlclient-dev
+$ sudo apt-get install python3 mysql-server libmysqlclient-dev python3-pip
 $ pip install mysqlclient
 ```
 
