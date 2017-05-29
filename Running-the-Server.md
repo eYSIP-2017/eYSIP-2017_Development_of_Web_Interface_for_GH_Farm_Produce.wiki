@@ -1,5 +1,11 @@
 # How to start the server
 
+**Installations:**
+```
+$ sudo apt-get install python3 mysql-server libmysqlclient-dev
+$ pip install mysqlclient
+```
+
 The server.py file is included in the `server/` directory. To start the server you only need to open a terminal in the directory and enter
 
 ```
