@@ -2,21 +2,26 @@
 
 ### Installations:
 (For Debian based systems)
+
+Clone the git [repo](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/), unzip it and open a terminal in the `/django` directory.
 ```
-$ sudo apt-get install python3 mysql-server libmysqlclient-dev python3-pip
-$ pip install mysqlclient
+$ sudo apt-get install python3 python3-pip python3-venv mysql-server
+$ python3 -m venv /path/to/new/virtual/environment
+$ source /path/to/new/virtual/environment
+$ pip3 install -r requirements.txt
+$ python3 manage.py migrate 
 ```
 
-The server.py file is included in the `server/` directory. To start the server you only need to open a terminal in the directory and enter
+
+After the above installation, To start the server you only need to open a terminal in the directory and enter
 
 ```
-$ python3 server.py
+$ python3 manage.py runserver [host]:[port]
 ```
+Type `[host]:[port]` into your web browser and the website should be running.
 
-To run the server you need to install `mysqlclient` as MySQLdb does not support python3. 
+### Notes
 
-Also you need to modify the `MySQLdb.connect()` on line 7 with the proper server, username, password, database name to connect to your mysql database. To create the database you can use the `farm.sql` file included in the `client_server_test/` directory
+* While installing mysql-server you will be asked to set password, set it to "12345" or change the username and password in the `settings.py` file.
 
-The server should start running in a infinite loop on the HOST and PORT specified on line 70.
-
-Also do not forget to change the HOST, PORT to proper values as per your server in the `client.py` file located in `raspberrypi/` directory on line 9.
+* To run the server you need to install `mysqlclient` as MySQLdb does not support python3. 
