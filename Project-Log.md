@@ -40,9 +40,9 @@ The Back end of the system is written in Django which is a free and open source 
   * It was a little difficult to understand how templates, template inheritance and customizing the default Django settings works. Also getting bootstrap to work with Django proved to be quite a difficult task.
 
 * Caching
-  * One of a problem which we had never seen before was caching. The problem was that whenever the user filled up a form and was directed to a new page he can return to the filled up form by going back on the browser even tough the server code did not allow it. This was because of local caching by the browser. We later found a solution to this problem by including do not cache headers into httpresponse of the server.  
+  * One of a problem which we had never seen before was caching. The problem was that whenever the user filled up a form and was directed to a new page he can return to the filled up form by going back on the browser even tough the server code did not allow it. This was because of local caching by the browser. We later found a solution to this problem by including do not cache headers into HTTP response from the server.  
 
 
 ## _Front End_
 
-We have currently decided to use Boostrap4 for the front end of our website. Using bootstrap helps a lot with making the website responsive and also maintaining a standard look throughout the website. Most of the problems faced with frontend are quite minor and get fixed easily, but still integrating it into the django templates still prove to be quite challenging at times.
+We are using Boostrap v4 for the front end of our website. At the time of the project Bootstrap v4 still is in Alpha and has a number of bugs which would be mostly be fixed with the next release. Using bootstrap helps a lot with making the website responsive and also maintaining a standard look throughout the website. Most of the problems faced in frontend look to be trivial but fixing them requires a lot of trial and error, also integrating it into the Django templates proves to be quite challenging at times. 
