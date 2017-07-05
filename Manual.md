@@ -1,0 +1,179 @@
+# Developer Manual
+
+## 1) Overview:
+This is the Manual for the project `Development of Web interface for GH Farm Produce`. This project was a part of the the e-Yantra Summer Internship Programme 2017 (e-YSIP 2017). The main aim of this project to make a automated system for the Logging and Monitoring of Farm produce from greenhouses. The system consists of a smart weighing machine powered by Raspberry Pi which logs all the data about the produce such as weight, crop type, trough id, time, etc. The details are then sent to server which maintains all the data and can provide analytics about the data. The smart weighing machine was developed last year as part of eYSIP'16 and the main goal of this years project is to improve the weighing machine, setup a web interface for the data and an e-commerce website to buy and sell the GH farm produce.
+
+## 2) System Summary:
+This section describes the basic working of the entire system in brief.
+
+2.1. ___Smart Weighing Machine:___
+
+  The smart weighing machine consists of a Raspberry Pi, LCD display, keypad, load cell and a camera. To log the produce the producer places the produce from the GH farm on the weighing machine. The weighing machine with the help of the the load cell displays the weight on the LCD screen. So the machine can be used as a normal weighing machine. It also has standard weighing machine features like tare. Now the producer can log the produce by pressing `*` on the keypad. The Raspberry Pi then takes a picture of the produce and sends it to a prediction server to guess the type of the crop. The producer is then shown the possible crops as predicted by the `Vegetable Identification using Transfer Learning` project. If the crop predicted is correct the producer the continue or else he can change the crop by selecting one from a list of crops shown sorted according to the confidence of the predicting system or by inputting in the crop_id. Once he enters the crop_id the enter data is sent to the server for Logging. The data is logged and also made available for selling on the e-commerce website. The data is sent via HTTP requests making use of the modern REST API.
+
+2.2. ___Web Interface:___
+
+  The web interface for this project was writtern in Python using Djnago. The web interface has mainly three applications, they are:
+  * __FarmApp:__
+
+    This is the main App of the system. It provides with all the UI that the users i.e. Admin, Producer and Customers interact with.
+
+  * __Machine:__
+
+    This app is used only by smart weighing machine to log the produce. The data logged by the machine is sent via HTTP requests to this server for logging. Once the data reaches here it added into the system for buying as well as monitoring.
+
+  * __Predict:__
+
+    This is an utility app that runs the Vegetable Identification algorithm on the image sent to it and returns a list of possible crops along with the confidence percentages. This app is used by the smart weighing machine to guess the vegetable by the picture it takes with the webcam attached to it.
+
+## 3) Users
+There are three main users of this system. They are:
+
+3.1. __Admin:__
+
+3.2. __Producer:__
+
+3.3. __Consumer:__
+
+
+## 4) Getting Started
+
+### 4.1 Setting up the smart weighing machine
+
+  * ___Installation of Raspbian OS on Raspberry Pi___
+
+    * [Download](https://www.raspberrypi.org/downloads)
+
+    * [Installation]( https://www.raspberrypi.org/documentation/installation/installing-images)
+
+  * ___Setting Up Raspberry Pi___
+     * You can operate the Pi by connecting a Monitor, keyboard and mouse to the pi via the HDMI and USB ports.
+(If a monitor is not available you can control the pi remotely via [SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) or [VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/))
+
+     * [Connect Raspberry Pi to the Internet](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)
+
+     * _Setup_
+
+     Copy raspberrypi folder to any directory and open up a terminal in that directory and enter
+     ```
+     sudo ./setup.sh
+     ```
+     This should install all the required packages and setup the GH Farm Client for raspberrypi.
+
+     (You may be asked to enter password if the shell does not have root privileges)
+
+     **Notes:**
+        * Before running the `setup.sh` make sure to change the username and passowrd of the machine in the `constants.py` file.
+
+  * _Completion_
+
+    * Connect the Raspberry Pi to the smart weighing machine and restore all the connections.
+         (Please refer last year's [repo](https://github.com/Ankurrpanwar26/eYSIP-2016-Farm-Produce-Logging-and-Monitoring/blob/master/Final%20Report/EYSIP_final.pdf) to get more details about the weighing machine and connections)
+    * Reboot the Raspberry Pi, the screen of the smart weighing machine should boot-up.
+
+
+### 4.2  Starting the system on Development Server
+
+#### Installations:
+(For Debian based systems)
+
+Clone the git [repository](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/archive/master.zip), unzip it and open the folder. Now open a terminal in the `/django` directory and run the following commands.
+```
+$ sudo apt-get install python3 python3-pip python3-venv mysql-server
+$ python3 -m venv /path/to/new/virtual/environment
+$ source /path/to/new/virtual/environment
+$ pip3 install -r requirements.txt
+$ python3 manage.py migrate
+```
+#### Running the server:
+After the above installation, To start the server you only need to open a terminal in the directory and enter
+
+```
+$ python3 manage.py runserver [host]:[port]
+```
+You will have to add `[host]` into ALLOWED_HOSTS list in `django/ghfarm/settings.py` file.
+
+Type `[host]:[port]` into your web browser and the website should be running.
+
+
+##### _Notes_:
+
+* While installing mysql-server you will be asked to set password(for the "root" user), set it to "12345" or change the username and password in the `/django/ghfarm/settings.py` file.
+
+* To run the server you need to install `mysqlclient` as `MySQLdb` does not support python3. It is already included in the requirements.txt
+
+* For certain [reasons](https://docs.djangoproject.com/en/1.11/topics/migrations/#mysql) `python3 manage.py migrate` might not work as intended and might give a database does not exist error. In that case you need to source the database included in the `/database` directory.
+Open up a terminal in the `/database` directory and enter
+```
+$ mysql -u [USER] -p
+# Instead of [USER] type in your username. For our project we had it set to "root"
+# Enter your password. For our project we had it set to "12345"
+# your terminal prompt should change to `my INCOMPLETE
+sql>` as shown below
+mysql> create database ghfarm;
+mysql> use ghfarm;
+mysql> source database.sql;
+mysql> exit;
+$ cd ../django/
+# change current directory to [project]/django/
+$ python3 manage.py migrate --fake
+```
+
+### 4.3 Deploy Server on Apache.
+
+4.3.1. Setup the development server as shown in `4.2`.
+
+4.3.2. *Install Apache*
+```
+sudo apt-get install apache2 libapache2-mod-wsgi-py3
+```
+
+4.3.3. *Testing Installation*
+
+Open a terminal and type
+```
+sudo service apache2 start
+```
+Then open a browser and visit `localhost`. The Apache default home page should appear.
+
+4.3.4. *Configure Apache*
+```
+# Open the terminal in directory where you unziped this repo.
+sudo chown www-data:www-data django/
+sudo vi /etc/apache2/sites-enabled/000-default.conf
+```
+Then add the following lines to the file:
+(Replace `/path/to/repo/` with path to directory where you unzipped this repo.)
+```
+WSGIDaemonProcess ghfarm python-path=/path/to/repo/django/
+	WSGIApplicationGroup %{GLOBAL}
+	WSGIProcessGroup ghfarm
+
+	Alias /favicon.ico /path/to/repo/django/static/favicon.ico  
+
+	Alias /media/ /path/to/repo/django/media/
+	Alias /static/ /path/to/repo/django/static/
+
+	<Directory /path/to/repo/django/static>
+	Require all granted
+	</Directory>
+
+	<Directory /path/to/repo/django/media>
+	Require all granted
+	</Directory>
+
+	WSGIScriptAlias / /path/to/repo/django/ghfarm/wsgi.py process-group=ghfarm
+	<Directory /path/to/repo/django/ghfarm/>
+	<Files wsgi.py>
+	Require all granted
+	</Files>
+	</Directory>
+```
+
+4.3.5 _Restart Apache_
+
+Type into the terminal
+```
+sudo service apache2 restart
+```
+
+## 5) Using the System
