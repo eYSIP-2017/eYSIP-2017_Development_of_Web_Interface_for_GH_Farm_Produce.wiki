@@ -1,7 +1,11 @@
 # Developer Manual
 
+---
+
 ## 1) Overview:
 This is the Manual for the project `Development of Web interface for GH Farm Produce`. This project was a part of the the e-Yantra Summer Internship Programme 2017 (e-YSIP 2017). The main aim of this project to make a automated system for the Logging and Monitoring of Farm produce from greenhouses. The system consists of a smart weighing machine powered by Raspberry Pi which logs all the data about the produce such as weight, crop type, trough id, time, etc. The details are then sent to server which maintains all the data and can provide analytics about the data. The smart weighing machine was developed last year as part of eYSIP'16 and the main goal of this years project is to improve the weighing machine, setup a web interface for the data and an e-commerce website to buy and sell the GH farm produce.
+
+---
 
 ## 2) System Summary:
 This section describes the basic working of the entire system in brief.
@@ -12,7 +16,7 @@ This section describes the basic working of the entire system in brief.
 
 2.2. ___Web Interface:___
 
-  The web interface for this project was writtern in Python using Djnago. The web interface has mainly three applications, they are:
+  The web interface for this project was writtern in Python using Django. The UI is writtern in HTML with help of Bootstrap v4 to make the website responsive. The web interface has mainly three applications, they are:
   * __FarmApp:__
 
     This is the main App of the system. It provides with all the UI that the users i.e. Admin, Producer and Customers interact with.
@@ -25,15 +29,21 @@ This section describes the basic working of the entire system in brief.
 
     This is an utility app that runs the Vegetable Identification algorithm on the image sent to it and returns a list of possible crops along with the confidence percentages. This app is used by the smart weighing machine to guess the vegetable by the picture it takes with the webcam attached to it.
 
+---
+
 ## 3) Users
 There are three main users of this system. They are:
 
 3.1. __Admin:__
+    Admin has control over the entire database and make modifications to the data as and when required. It is his responsibility to add new Producers or Crops into the database.
 
 3.2. __Producer:__
+    Producers are the users who own the smart weighing machine and use them to add their produce to the system for monitoring and also to sell them. Each producer can have multiple machines allotted to him and all produce by this machines is logged into his account.
 
 3.3. __Consumer:__
+    Consumers are the end users of the entire system. They can register onto the system and can buy the produce from the system and also rate the producers.
 
+---
 
 ## 4) Getting Started
 
@@ -62,7 +72,7 @@ There are three main users of this system. They are:
      (You may be asked to enter password if the shell does not have root privileges)
 
      **Notes:**
-        * Before running the `setup.sh` make sure to change the username and passowrd of the machine in the `constants.py` file.
+        * Before running the `setup.sh` make sure to change the userid and password of the machine in the `constants.py` file.
 
   * _Completion_
 
@@ -80,7 +90,7 @@ Clone the git [repository](https://github.com/eYSIP-2017/eYSIP-2017_Development_
 ```
 $ sudo apt-get install python3 python3-pip python3-venv mysql-server
 $ python3 -m venv /path/to/new/virtual/environment
-$ source /path/to/new/virtual/environment
+$ source /path/to/new/virtual/environment/bin/activate
 $ pip3 install -r requirements.txt
 $ python3 manage.py migrate
 ```
@@ -176,4 +186,37 @@ Type into the terminal
 sudo service apache2 restart
 ```
 
-## 5) Using the System
+---
+
+## Database Schema
+
+### Crop
+Field| Type
+----|----
+crop_id|Primary Key (AutoIncr)
+local_name|char
+english_name|char
+scientific_name|char
+shelf_life|int in hrs
+rice|float
+
+### User
+Field| Type
+----|----
+id            | int(11) AutoIncr PrimaryKey         
+password      | varchar(128)
+last_login    | datetime(6)
+email         | varchar(254)
+first_name    | varchar(100)
+last_name     | varchar(100)
+address_line1 | varchar(100)
+address_line2 | varchar(100)
+state         | varchar(100)
+country       | varchar(100)
+pin_code      | varchar(20)
+user_type     | varchar(20)
+contact       | varchar(15)
+is_active     | tinyint(1)
+is_admin| tinyint(1)
+last_cart_id | int(11)
+login_count   | int(10) unsigned
