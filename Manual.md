@@ -72,7 +72,7 @@ There are three main users of this system. They are:
      (You may be asked to enter password if the shell does not have root privileges)
 
      **Notes:**
-        * Before running the `setup.sh` make sure to change the userid and password of the machine in the `constants.py` file.
+        * Before running the `setup.sh` make sure to change the `MACHINE_ID` and `PASSWORD` of the machine in the `constants.py` file.
 
   * _Completion_
 
@@ -188,9 +188,9 @@ sudo service apache2 restart
 
 ---
 
-## Database Schema
+## 5) Database Schema
 
-### Crop
+### 5.1. Crop
 Field| Type
 ----|----
 crop_id|Primary Key (AutoIncr)
@@ -200,7 +200,7 @@ scientific_name|char
 shelf_life|int in hrs
 rice|float
 
-### User
+### 5.2. User
 Field| Type
 ----|----
 id            | int(11) AutoIncr PrimaryKey         
@@ -220,3 +220,115 @@ is_active     | tinyint(1)
 is_admin| tinyint(1)
 last_cart_id | int(11)
 login_count   | int(10) unsigned
+
+### 5.3. Machine
+Field| Type
+----|----
+machine_id | int PrimaryKey
+password | varchar
+location | varchar
+date_of_manufacture | datetime
+version | varchar
+last_login | datetime
+user_id | ForeignKey to User(Producer)
+
+### 5.4. Produce
+Field| Type
+----|----
+id  | int PrimaryKey AutoIncr
+image | varchar (path to image)
+weight | float (in g)
+timestamp | datetime
+date_of_produce | datetime
+date_of_expiry | datetime
+sold | float (in g)
+wasted | float (in g)
+crop_id | ForeignKey to Crop
+machine_id | ForeignKey to Crop
+show_image | Boolean
+farm_id | Int
+
+### 5.5. Inventory
+Field| Type
+----|----
+id | int PrimaryKey
+weight | float (in g)
+sold | float (in g)
+wasted | float (in g)
+minimum | float (in g)
+maximum | float (in g)
+price | float (in rs/kg)
+shelf_life | int (in hrs)
+crop_id | ForeignKey to Crop
+user_id | ForeignKey to User
+
+### 5.6. Cart
+Field| Type
+----|----
+Cart| int PrimaryKey
+
+### 5.7. Cart Session
+Field| Type
+----|----
+id| int PrimaryKey
+cart_id| ForeignKey to Cart
+crop_id| ForeignKey to Crop
+
+### 5.8. Order
+Field| Type
+----|----
+id | int PrimaryKey
+weight | float (in g)
+time | datetime
+delivery_date | datetime
+status    | varchar
+cart_id | ForeignKey to Cart
+crop_id | ForeignKey to Cart
+seller_id | ForeignKey to User(Seller)
+user_id| ForeignKey to User(Consumer)
+
+### 5.9. Review
+Field| Type
+----|----
+id | int PrimaryKey
+rating | int
+review | varchar
+timestamp | datetime
+cart_id | ForeignKey to Cart
+customer_id | ForeignKey to User(Customer)
+user_id | ForeignKey to User(Producer)
+
+### 5.10. Alert
+Field| Type
+----|----
+id  | int PrimaryKey
+message | varchar
+timestamp  | datetime
+user_id | ForeignKey to User
+type | varchar
+
+---
+
+## 6) Workflow
+The basic worflow of the entire system can be summarized by the following chart:
+
+![Workflow](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Poster/Workflow.png)
+
+---
+
+## 7) Using the System
+
+### 7.1 Adding Producer into the System
+
+Only the Admin can add a new producer into the System. The admin should ask the Producer to signup as a normal customer. Once the Producer has created an account the Admin must login into the admin interface. Then in the user section find the producer via his email id and then change the user_type to 'Producer'.
+
+### 7.2 Adding and Setting Up Machine for Producer
+Only the admin can add a new machine for a Producer. Each producer can have multiple machines alloted to him.
+* To add a machine, login into the admin panel. Here select add in the machine section. Now fill in the details for the machine and allot the user id to that of a Producer.
+* Set the machine_id and password to some random value.
+* Then set up the raspberry pi as shown in `4.1`. Do not forget to change the values of `MACHINE_ID`, `PASSWORD`, `URL` and `PREDICT_URL` to appropriate values in the `constants.py`.
+
+### 7.3 Changing the UI of the system.
+The UI of the system is based on the templates located in the `django/templates/` directory. To change the UI of the system first of all the developer need to get an idea of the django templating and how django inheritance works. The basic template that is inherited by other templates is `base.html`. Changes made in it will be reflected throughout the website. For smaller changes find the view called for the current url from the `urls.py` file. Then find the template rendered by the view and modify it as required.
+
+---
