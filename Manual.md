@@ -152,27 +152,33 @@ sudo chown www-data:www-data django/
 sudo vi /etc/apache2/sites-enabled/000-default.conf
 ```
 Then add the following lines to the file:
-(Replace `/path/to/repo/` with path to directory where you unzipped this repo.)
+(Replace `/var/www/Ghfarm/` with path to directory where you unzipped this repo.)
 ```
-WSGIDaemonProcess ghfarm python-path=/path/to/repo/django/
+  DocumentRoot /var/www/Ghfarm/django/
+	WSGIDaemonProcess example.com python-path=/var/www/Ghfarm/django/
 	WSGIApplicationGroup %{GLOBAL}
-	WSGIProcessGroup ghfarm
+	WSGIProcessGroup example.com
 
-	Alias /favicon.ico /path/to/repo/django/static/favicon.ico  
+	Alias /favicon.ico /var/www/Ghfarm/django/static/favicon.ico  
 
-	Alias /media/ /path/to/repo/django/media/
-	Alias /static/ /path/to/repo/django/static/
+	Alias /media/ /var/www/Ghfarm/django/media/
+	Alias /static/ /var/www/Ghfarm/django/static/
+	Alias /images/ /var/www/Ghfarm/django/images/
 
-	<Directory /path/to/repo/django/static>
+	<Directory /var/www/Ghfarm/django/static>
 	Require all granted
 	</Directory>
 
-	<Directory /path/to/repo/django/media>
+	<Directory /var/www/Ghfarm/django/images>
 	Require all granted
 	</Directory>
 
-	WSGIScriptAlias / /path/to/repo/django/ghfarm/wsgi.py process-group=ghfarm
-	<Directory /path/to/repo/django/ghfarm/>
+	<Directory /var/www/Ghfarm/django/media>
+	Require all granted
+	</Directory>
+
+	WSGIScriptAlias / /var/www/Ghfarm/django/ghfarm/wsgi.py process-group=example.com
+	<Directory /var/www/Ghfarm/django/ghfarm/>
 	<Files wsgi.py>
 	Require all granted
 	</Files>
@@ -312,7 +318,7 @@ type | varchar
 ## 6) Workflow
 The basic worflow of the entire system can be summarized by the following chart:
 
-![Workflow](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Poster/Workflow.png)
+![Workflow](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Manual/Workflow.png)
 
 ---
 
@@ -320,15 +326,47 @@ The basic worflow of the entire system can be summarized by the following chart:
 
 ### 7.1 Adding Producer into the System
 
+![ADD_PRODUCER](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Manual/producer.png)
+
+
 Only the Admin can add a new producer into the System. The admin should ask the Producer to signup as a normal customer. Once the Producer has created an account the Admin must login into the admin interface. Then in the user section find the producer via his email id and then change the user_type to 'Producer'.
 
 ### 7.2 Adding and Setting Up Machine for Producer
+
+![ADD_MACHINE](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Manual/add_machine.png)
+
 Only the admin can add a new machine for a Producer. Each producer can have multiple machines alloted to him.
 * To add a machine, login into the admin panel. Here select add in the machine section. Now fill in the details for the machine and allot the user id to that of a Producer.
 * Set the machine_id and password to some random value.
 * Then set up the raspberry pi as shown in `4.1`. Do not forget to change the values of `MACHINE_ID`, `PASSWORD`, `URL` and `PREDICT_URL` to appropriate values in the `constants.py`.
 
-### 7.3 Changing the UI of the system.
+### 7.3 Changing the UI of the system
 The UI of the system is based on the templates located in the `django/templates/` directory. To change the UI of the system first of all the developer need to get an idea of the django templating and how django inheritance works. The basic template that is inherited by other templates is `base.html`. Changes made in it will be reflected throughout the website. For smaller changes find the view called for the current url from the `urls.py` file. Then find the template rendered by the view and modify it as required.
+
+The current system is writtern with help `Bootstrap v4 (alpha)`. Since at the time of making the system Bootstrap was in alpha the system has some bugs which mostly would be fixed as bootstrap4 is released. The graphing was done with the help of the `django-graphos` which made use of `morris.js`.
+
+### 7.4 Adding New Crop into the system
+
+![add_crop](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/blob/master/Reports/Manual/add_crop.png)
+
+Only the admin can add new crop into the system. The admin can add new crop using the admin interface. The Admin has to enter the required details and default values for price and shelf_life for crop. The short_name must be of '14' characters so as to be visible on the machine. Also the crop can be added for prediction into the system as described [here](https://github.com/eYSIP-2017/eYSIP-2017_Vegetable-Identification-Using-Transfer-Learning/wiki/Adding-new-crops-to-the-system) by the [Identification project](https://github.com/eYSIP-2017/eYSIP-2017_Vegetable-Identification-Using-Transfer-Learning)
+
+### 7.5 Create Admin
+
+To create a admin type the following command in cmd.
+
+```
+python3 manage.py createsuperuser
+```
+You will be prompted to type in the details, after that the superuser should be created.
+
+## 8) Notes
+
+Some points to be noted:
+
+* The Producer First Name and last name should be a single word without spaces as it is used in html as div id
+
+* Do not change the owner of a machine after allotting it. If you have to do it try changing the user account or
+else you will have to manually update all entries in inventory with the previous user to the new user.   
 
 ---
