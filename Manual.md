@@ -89,6 +89,19 @@ There are three main users of this system. They are:
 Clone the git [repository](https://github.com/eYSIP-2017/eYSIP-2017_Development_of_Web_Interface_for_GH_Farm_Produce/archive/master.zip), unzip it and open the folder. Now open a terminal in the `/django` directory and run the following commands.
 ```
 $ sudo apt-get install python3 python3-pip python3-venv mysql-server
+
+**create a virtual environment in the project directory using command:**
+$ sudo virtualenv newenv
+
+This will install a standalone version of Python, as well as pip, into an isolated directory structure within your project directory. We chose to call our virtual environment newenv, but you should name it something descriptive. A directory will be created with the name you select, which will hold the file hierarchy where your packages will be installed.
+
+**To install packages into the isolated environment, you must activate it by typing:**
+
+$ source newenv/bin/activate
+
+Your prompt should change to reflect that you are now in your virtual environment. It will look something linewwenv)username@hostname:~/newproject$.
+
+
 $ python3 -m venv /path/to/new/virtual/environment
 $ source /path/to/new/virtual/environment/bin/activate
 $ pip3 install -r requirements.txt
