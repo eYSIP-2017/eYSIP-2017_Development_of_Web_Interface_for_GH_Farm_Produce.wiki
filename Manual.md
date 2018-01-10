@@ -99,7 +99,7 @@ This will install a standalone version of Python, as well as pip, into an isolat
 
 $ source newenv/bin/activate
 
-Your prompt should change to reflect that you are now in your virtual environment. It will look something linewwenv)username@hostname:~/newproject$.
+Your prompt should change to reflect that you are now in your virtual environment. It will look something like (newwenv)username@hostname:~/newproject$.
 
 
 $ python3 -m venv /path/to/new/virtual/environment
